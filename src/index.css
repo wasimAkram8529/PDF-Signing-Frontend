@@ -1,0 +1,240 @@
+.pdf-editor-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #ddd;
+}
+
+.editor-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+}
+
+.sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preview-container {
+  margin-top: 10px;
+  border: 1px solid #ddd;
+  padding: 5px;
+  background: #fff;
+}
+
+.preview-image {
+  max-width: 100%;
+  display: block;
+}
+
+.pdf-document-wrapper {
+  flex-grow: 1;
+  background-color: #525659;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.page-container {
+  position: relative;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background-color: white;
+  max-width: 100%;
+}
+
+.overlay-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.overlay-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.rnd-box {
+  z-index: 10;
+}
+
+.field-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid #007bff;
+  box-sizing: border-box;
+}
+
+.drag-handle {
+  height: 18px;
+  width: 100%;
+  background: #007bff;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-handle span {
+  color: white;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.field-content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-area {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: none;
+  background: transparent;
+  padding: 5px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.text-area:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.date-input-box {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 5px;
+}
+
+.image-field-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.field-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.upload-placeholder {
+  font-size: 10px;
+  color: #555;
+  text-align: center;
+}
+
+.hidden-file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.field-label {
+  padding: 4px;
+  font-size: 12px;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.btn-action {
+  padding: 8px 12px;
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.btn-action:hover {
+  background-color: #0056b3;
+}
+
+.btn-action:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-download {
+  margin-left: 16px;
+  background-color: #28a745;
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-download:hover {
+  background-color: #218838;
+}
+
+@media (max-width: 768px) {
+  .editor-layout {
+    flex-direction: column;
+    padding: 10px;
+    gap: 15px;
+  }
+
+  .sidebar {
+    width: 100%;
+    order: 1;
+  }
+
+  .pdf-document-wrapper {
+    width: 100%;
+    padding: 10px 0;
+    order: 2;
+  }
+}
